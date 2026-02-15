@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Demo (Educational)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f0f0f0;
+      border-radius: 8px;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📍 Geolocation Test</h1>
+  <p><strong>Educational Demo Only</strong></p>
+  <p>This page will request your location via browser permission.</p>
+  <p>You must manually click "Allow" to share coordinates.</p>
+  
+  <button onclick="getLocation()">Request My Location</button>
+  
+  <div id="result">
+    <p>Click the button above to test...</p>
+  </div>
+
+  <script>
+    function getLocation() {
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "<p>Requesting location...</p>";
+      
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            resultDiv.innerHTML = 
+              `<p><strong>✅ Location Granted</strong></p>
+               <p><strong>Latitude:</strong> ${position.coords.latitude}</p>
+               <p><strong>Longitude:</strong> ${position.coords.longitude}</p>
+               <p><a href="https://maps.google.com/?q=${position.coords.latitude},${position.coords.longitude}" target="_blank">View on Google Maps</a></p>`;
+          },
+          (error) => {
+            let errorMsg = "Unknown error";
+            switch(error.code) {
+              case error.PERMISSION_DENIED:
+                errorMsg = "Permission denied by user";
+                break;
+              case error.POSITION_UNAVAILABLE:
+                errorMsg = "Location information unavailable";
+                break;
+              case error.TIMEOUT:
+                errorMsg = "Request timed out";
+                break;
+              case error.UNKNOWN_ERROR:
+                errorMsg = "Unknown error occurred";
+                break;
+            }
+            resultDiv.innerHTML = 
+              `<p><strong>❌ Error:</strong> ${errorMsg}</p>
+               <p>Try allowing location permission and click again.</p>`;
+          },
+          { timeout: 10000 }
+        );
+      } else {
+        resultDiv.innerHTML = "<p>❌ Geolocation not supported by this browser</p>";
+      }
+    }
+  </script>
+</body>
+</html>
+
